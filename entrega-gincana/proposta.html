@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>COAPH Inteligente — Ideia que Transforma</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --navy:#0b2a5b; --navy2:#123a7a; --red:#d71920; --gold:#e8b23a; --ink:#1c2533; --muted:#5b6575; --bg:#f3f5f9; }
+  html, body { width: 210mm; height: 297mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: var(--ink); background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; display: flex; flex-direction: column; overflow: hidden; }
+
+  header { background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%); color: #fff; padding: 8mm 13mm 7mm; position: relative; }
+  header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2.2mm; background: var(--red); }
+  .tag { display: inline-block; font-size: 8.5pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(232,178,58,.6); border-radius: 20px; padding: 1.2mm 3.5mm; }
+  .hero { display: flex; align-items: center; gap: 6mm; margin-top: 4mm; }
+  .hero img { width: 26mm; height: 26mm; background: #fff; border-radius: 50%; padding: 2.5mm; flex-shrink: 0; box-shadow: 0 0 0 1.2mm rgba(255,255,255,.18); }
+  h1 { font-size: 24pt; font-weight: 800; line-height: 1.05; letter-spacing: -.01em; }
+  h1 span { color: #ff5a5f; }
+  .sub { font-size: 10.5pt; margin-top: 2.5mm; color: #dbe4f3; line-height: 1.35; }
+  .sub b { color: #fff; }
+
+  .pitch { background: var(--bg); padding: 3.2mm 13mm; font-size: 10pt; line-height: 1.45; border-bottom: 1px solid #e2e6ee; }
+  .pitch b { color: var(--navy); }
+
+  main { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; padding: 5mm 13mm; align-content: start; }
+  .card { border: 1px solid #e2e6ee; border-radius: 3.5mm; padding: 3.2mm 4.5mm; position: relative; background: #fff; }
+  .card::before { content: ""; position: absolute; left: 0; top: 4.5mm; bottom: 4.5mm; width: 1.3mm; border-radius: 0 2mm 2mm 0; background: var(--navy); }
+  .card.r::before { background: var(--red); }
+  .head { display: flex; align-items: center; gap: 3mm; margin-bottom: 2.2mm; }
+  .num { width: 8mm; height: 8mm; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 800; font-size: 10.5pt; display: grid; place-items: center; flex-shrink: 0; }
+  .card.r .num { background: var(--red); }
+  h2 { font-size: 13pt; font-weight: 800; color: var(--navy); line-height: 1.1; }
+  .lead { font-size: 9.4pt; font-weight: 600; line-height: 1.38; margin-bottom: 2.5mm; }
+  ul { list-style: none; }
+  li { font-size: 8.8pt; line-height: 1.33; padding-left: 4.5mm; position: relative; margin-bottom: 1mm; color: #2c3646; }
+  li::before { content: ""; position: absolute; left: 0; top: 1.9mm; width: 1.7mm; height: 1.7mm; border-radius: 50%; background: var(--red); }
+  .card.r li::before { background: var(--navy); }
+  .zero { margin-top: 3mm; background: var(--navy); color: #fff; border-radius: 2.5mm; padding: 2.5mm 3.5mm; font-size: 9.4pt; font-weight: 600; line-height: 1.35; }
+  .zero b { color: var(--gold); font-size: 11pt; }
+
+  .chat { grid-column: 1 / -1; display: flex; gap: 4mm; align-items: stretch; }
+  .bubbles { flex: 1; background: var(--bg); border-radius: 3.5mm; padding: 4mm 5mm; display: flex; flex-direction: column; gap: 2mm; }
+  .bubbles .t { font-size: 8.5pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: .5mm; }
+  .u, .b { font-size: 8.8pt; line-height: 1.35; padding: 2mm 3.5mm; border-radius: 3mm; max-width: 88%; }
+  .u { align-self: flex-end; background: var(--navy); color: #fff; border-bottom-right-radius: .8mm; }
+  .b { align-self: flex-start; background: #fff; border: 1px solid #e2e6ee; border-bottom-left-radius: .8mm; }
+  .b strong { color: var(--red); }
+  .road { width: 62mm; border: 1px solid #e2e6ee; border-radius: 3.5mm; padding: 4mm 4.5mm; }
+  .road .t { font-size: 8.5pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 2.5mm; }
+  .step { display: flex; gap: 2.5mm; font-size: 8.8pt; line-height: 1.3; margin-bottom: 2.2mm; }
+  .step b { color: var(--red); min-width: 15mm; }
+
+  footer { background: var(--navy); color: #cfd8e8; padding: 4.5mm 13mm; display: flex; justify-content: space-between; align-items: center; font-size: 9pt; }
+  footer b { color: #fff; font-size: 11pt; }
+  footer .team { color: var(--gold); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <span class="tag">Gincana COAPH · Ideia que Transforma 2027</span>
+    <div class="hero">
+      <img src="../chatbot-icon.png" alt="Cooperadinho">
+      <div>
+        <h1>COAPH <span>Inteligente</span></h1>
+        <p class="sub">Conheça o <b>Cooperadinho</b>: o assistente virtual da intranet que responde, em segundos, <b>“como faço?”</b> e <b>“quem resolve?”</b>, sem custo adicional para a empresa.</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="pitch">
+    <b>A ideia em uma frase:</b> reunir em um só lugar as respostas para as dúvidas mais comuns do dia a dia (férias, contracheque, chamados de TI, reembolso, compras, salas, artes) e entregá-las por meio de um chat simples, dentro do <b>Portal HDOC</b>.
+  </div>
+
+  <main>
+    <section class="card r">
+      <div class="head"><div class="num">1</div><h2>Problema identificado</h2></div>
+      <p class="lead">A informação existe, mas está espalhada, e quem precisa dela acaba interrompendo um colega.</p>
+      <ul>
+        <li>Procedimentos divididos entre intranet, e-mails, documentos e “quem sabe”.</li>
+        <li>As mesmas perguntas chegam repetidas aos setores (RH, DP, TIC, Financeiro, Compras...).</li>
+        <li>Tempo perdido procurando a informação ou o setor certo.</li>
+        <li>Novos colaboradores dependem de terceiros para aprender o básico.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="head"><div class="num">2</div><h2>Solução proposta</h2></div>
+      <p class="lead">Um chatbot interno, o Cooperadinho, integrado à intranet e disponível 24h, no computador e no celular.</p>
+      <ul>
+        <li>O colaborador pergunta do seu jeito; o sistema reconhece sinônimos, acentos e erros de digitação.</li>
+        <li>Responde somente com base no conteúdo <b>validado por cada setor</b>: não inventa respostas.</li>
+        <li>Quando não souber, indica o setor responsável e sugere assuntos.</li>
+        <li><b>O protótipo já funciona</b> e está pronto para demonstração.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="head"><div class="num">3</div><h2>Benefício esperado</h2></div>
+      <p class="lead">Menos interrupções, respostas na hora e uma informação igual para todos.</p>
+      <ul>
+        <li><b>Agilidade:</b> a resposta sai em segundos, a qualquer hora.</li>
+        <li><b>Foco:</b> os setores param de responder sempre as mesmas dúvidas.</li>
+        <li><b>Padronização:</b> todos recebem a mesma orientação oficial.</li>
+        <li><b>Integração:</b> o novo colaborador ganha autonomia mais rápido.</li>
+        <li><b>Melhoria contínua:</b> as perguntas mais feitas mostram quais processos simplificar.</li>
+      </ul>
+    </section>
+
+    <section class="card r">
+      <div class="head"><div class="num">4</div><h2>Recursos necessários</h2></div>
+      <p class="lead">Usaremos apenas o que a COAPH já possui.</p>
+      <ul>
+        <li>Servidor próprio e intranet (Portal HDOC) já existentes.</li>
+        <li>Desenvolvedor interno para implantar e manter.</li>
+        <li>1 ponto focal por setor para revisar as respostas (cerca de 1h por mês).</li>
+        <li>Tecnologia simples (HTML, CSS e JavaScript), sem licenças nem APIs pagas.</li>
+      </ul>
+      <div class="zero"><b>R$ 0</b> de custo adicional: sem novas assinaturas, sem fornecedores e sem infraestrutura nova.</div>
+    </section>
+
+    <div class="chat">
+      <div class="bubbles">
+        <div class="t">Na prática</div>
+        <div class="u">como faço pra tirar ferias?</div>
+        <div class="b"><strong>Cooperadinho:</strong> A solicitação de férias é feita com o Departamento Pessoal, com antecedência mínima definida na política interna. Veja o passo a passo...</div>
+      </div>
+      <div class="road">
+        <div class="t">Implantação em 2027</div>
+        <div class="step"><b>Jan–Fev</b><span>Setores validam as respostas</span></div>
+        <div class="step"><b>Mar</b><span>Piloto com um grupo</span></div>
+        <div class="step"><b>Abr</b><span>Lançamento na intranet</span></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div><b>Simples. Viável. Custo zero.</b>&nbsp; Pronto para 2027.</div>
+    <div>Ideia da equipe <span class="team">Cooperadinhos</span> · coaph.com.br</div>
+  </footer>
+</div>
+</body>
+</html>
