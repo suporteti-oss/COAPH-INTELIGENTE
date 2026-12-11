@@ -36,3 +36,27 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installProm
 window.addEventListener('appinstalled',()=>{$('install').hidden=true;installPrompt=null;});
 if(isIOS&&!standalone&&!embedded)$('install').hidden=false;
 $('install').addEventListener('click',async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice.catch(()=>{});installPrompt=null;$('install').hidden=true;return;}if(isIOS){addBot('Instalar no iPhone','1. Toque no botão Compartilhar do Safari (quadrado com seta para cima).\n2. Escolha "Adicionar à Tela de Início".\n3. Toque em "Adicionar". Pronto: o Cooperadinho aparece como um app!','system');}});
+
+// App instalado no computador: abre como janelinha no canto inferior direito (perto do relógio)
+// e o botão de expandir alterna entre compacto e tamanho grande. A preferência fica salva.
+const COMPACT={w:420,h:700}, EXPANDED={w:1000,h:780}, MARGIN=12;
+const desktopApp=standalone&&!embedded&&matchMedia('(pointer:fine)').matches;
+function placeWindow(size){
+  const sw=screen.availWidth, sh=screen.availHeight, left=screen.availLeft||0, top=screen.availTop||0;
+  const w=Math.min(size.w,sw-MARGIN*2), h=Math.min(size.h,sh-MARGIN*2);
+  try{window.resizeTo(w,h);window.moveTo(left+sw-w-MARGIN,top+sh-h-MARGIN);}catch(e){}
+}
+function setDock(expanded){
+  document.documentElement.classList.toggle('expanded',expanded);
+  document.documentElement.classList.toggle('compact',!expanded);
+  $('dock').setAttribute('aria-label',expanded?'Voltar para o cantinho':'Expandir janela');
+  $('dock').title=expanded?'Voltar para o cantinho':'Expandir janela';
+  try{localStorage.setItem('cooperadinho-dock',expanded?'expanded':'compact');}catch(e){}
+  placeWindow(expanded?EXPANDED:COMPACT);
+}
+if(desktopApp){
+  $('dock').hidden=false;
+  let saved='compact';try{saved=localStorage.getItem('cooperadinho-dock')||'compact';}catch(e){}
+  setDock(saved==='expanded');
+  $('dock').addEventListener('click',()=>setDock(!document.documentElement.classList.contains('expanded')));
+}
