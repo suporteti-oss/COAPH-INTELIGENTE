@@ -10,7 +10,7 @@ Abra `index.html` no navegador ou use a extensão Live Server no VS Code. Não �
 - `base.js`: 28 registros de uma base de conhecimento simulada, estruturada como objetos JSON. Edite títulos, aliases (variações da pergunta), respostas, categoria e fonte.
 - `app.js`: busca textual, seleção de respostas cadastradas, interface e fallback para perguntas sem resposta.
 
-Não é um banco SQL nem usa IA generativa. É uma demonstração estática que simula uma base de dados. Não há backend, API externa, armazenamento de chats ou dependências de CDN. O arquivo base.js é público quando publicado. NÃO coloque dados internos reais, informações pessoais, senhas ou documentos sigilosos nele. As respostas internas são fictícias e identificadas como tal. Dados institucionais públicos consultados em https://coaph.com.br/ em 11/12/2026.
+Não é um banco SQL nem usa IA generativa. É uma demonstração estática que simula uma base de dados. Não há backend, API externa ou dependências de CDN. O histórico de conversas fica salvo apenas no navegador de cada colaborador (localStorage), sem envio a servidores; pode ser apagado pelo menu. O arquivo base.js é público quando publicado. NÃO coloque dados internos reais, informações pessoais, senhas ou documentos sigilosos nele. As respostas internas são fictícias e identificadas como tal. Dados institucionais públicos consultados em https://coaph.com.br/ em 11/12/2026.
 
 ## Publicar no GitHub Pages
 1. Crie um repositório público chamado `coaph-inteligente` (ou outro nome).

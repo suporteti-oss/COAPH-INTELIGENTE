@@ -1,6 +1,6 @@
 // Service worker: permite instalar o Cooperadinho como app e abrir mesmo sem internet.
 // Ao alterar arquivos do chatbot, aumente a versão abaixo para os usuários receberem a atualização.
-const CACHE = 'cooperadinho-v2';
+const CACHE = 'cooperadinho-v3';
 const FILES = [
   './', './index.html', './style.css', './app.js', './base.js', './chatbot-icon.png',
   './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/favicon-64.png'
