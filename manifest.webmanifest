@@ -1,0 +1,17 @@
+{
+  "name": "COAPH Inteligente — Cooperadinho",
+  "short_name": "Cooperadinho",
+  "description": "Assistente virtual da COAPH para dúvidas sobre a empresa, setores e procedimentos internos.",
+  "lang": "pt-BR",
+  "start_url": "./index.html?source=app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f0f4f7",
+  "theme_color": "#10345b",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

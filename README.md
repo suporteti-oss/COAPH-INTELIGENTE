@@ -26,3 +26,20 @@ Importe o repositório e use a configuração de site estático (Framework Prese
 Após aprovação, validar as informações com cada setor, implementar banco de dados real e backend autenticado, permissões e administração dos registros. Uma eventual IA via API ou modelo local é opcional e exige avaliação técnica, segurança, LGPD e custos. A hospedagem estática é suficiente apenas para a demonstração pública sem dados confidenciais.
 
 - `chatbot-icon.png`: novo mascote usado no cabeçalho e nas mensagens.
+
+## Como os colaboradores usam (3 formas)
+1. **Online (link):** abra o endereço publicado (Vercel ou GitHub Pages) no computador ou no celular.
+2. **App instalado (PWA):**
+   - Computador (Chrome/Edge): botão **Instalar app** no topo do chat, ou ícone de instalar na barra de endereço. O Cooperadinho ganha janela própria e atalho na área de trabalho/menu Iniciar.
+   - Android (Chrome): botão **Instalar app** ou menu ⋮ > *Instalar app / Adicionar à tela inicial*.
+   - iPhone (Safari): Compartilhar > *Adicionar à Tela de Início*.
+3. **Widget no cantinho da intranet:** uma linha antes de `</body>` em qualquer página:
+   ```html
+   <script src="https://SEU-ENDERECO/widget.js" defer></script>
+   ```
+   Aparece um botão flutuante com o mascote; no computador abre uma janela de chat no canto; no celular abre em tela cheia. Use `data-position="left"` para o canto esquerdo. Veja `demo.html`.
+
+Arquivos novos: `widget.js` (botão flutuante), `manifest.webmanifest` + `sw.js` + `icons/` (app instalável e funcionamento offline), `demo.html` (intranet de exemplo), `vercel.json` (cabeçalhos para o service worker e o widget). Ao alterar o chatbot, aumente a versão `CACHE` em `sw.js`.
+
+## Publicar na Vercel
+Importe o repositório do GitHub em vercel.com > Add New > Project. Framework Preset: **Other**, sem build command, output = raiz. Cada `git push` publica uma nova versão automaticamente. O app instalável exige HTTPS, que a Vercel e o GitHub Pages já fornecem.

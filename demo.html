@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demonstração do widget | Cooperadinho</title>
+<link rel="icon" type="image/png" href="icons/favicon-64.png">
+<style>
+  *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f3f6f9;color:#203347}
+  .top{background:#fff;border-bottom:1px solid #e1e8ee;padding:14px 24px;display:flex;align-items:center;gap:14px}
+  .logo{font-weight:800;color:#10345b;font-size:18px}.logo span{color:#c92026}
+  .badge{margin-left:auto;font-size:12px;background:#fff4d6;color:#7a5a00;border:1px solid #f1d98a;border-radius:20px;padding:5px 12px}
+  .wrap{max-width:1000px;margin:28px auto;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .card{background:#fff;border:1px solid #e1e8ee;border-radius:14px;padding:20px}
+  .card h2{margin:0 0 8px;font-size:16px;color:#10345b}.card p{margin:0;color:#657687;font-size:14px;line-height:1.5}
+  .hero{grid-column:1/-1;background:#10345b;color:#fff;border:0}
+  .hero h1{margin:0 0 8px;font-size:24px}.hero p{color:#d9e6f1;font-size:15px}
+  code{background:#eef2f5;border-radius:6px;padding:2px 6px;font-size:13px;color:#10345b}
+  .skeleton{height:10px;background:#eef2f5;border-radius:6px;margin-top:10px}.skeleton.s{width:60%}
+</style>
+</head>
+<body>
+  <div class="top"><div class="logo">Intranet <span>(exemplo)</span></div><div class="badge">Página de demonstração</div></div>
+  <div class="wrap">
+    <section class="card hero">
+      <h1>Assim o Cooperadinho aparece na intranet</h1>
+      <p>Clique no botão no canto inferior direito para abrir o chat. No celular, ele abre em tela cheia.</p>
+    </section>
+    <section class="card"><h2>Comunicados</h2><p>Conteúdo ilustrativo da intranet.</p><div class="skeleton"></div><div class="skeleton s"></div></section>
+    <section class="card"><h2>Agenda e salas</h2><p>Conteúdo ilustrativo da intranet.</p><div class="skeleton"></div><div class="skeleton s"></div></section>
+    <section class="card"><h2>Como instalar na intranet</h2><p>Basta uma linha antes de <code>&lt;/body&gt;</code>:<br><code>&lt;script src="https://SEU-ENDERECO/widget.js" defer&gt;&lt;/script&gt;</code></p></section>
+  </div>
+  <script src="widget.js" defer></script>
+</body>
+</html>

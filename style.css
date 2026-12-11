@@ -2,3 +2,15 @@
 
 /* Mascote COAPH: cabeçalho e avatares das mensagens. */
 .brand-icon img{width:44px;height:44px;object-fit:contain;display:block}.avatar{background:#fff url("chatbot-icon.png") center/contain no-repeat;border:1px solid #dce5ed}.avatar:before,.avatar:after{content:none;display:none}@media(max-width:600px){.brand-icon img{width:37px;height:37px}}
+
+/* App instalável (PWA) e modo widget (embed). */
+.install-btn{background:#ffffff14}
+.embed .header-inner{height:64px;padding:0 12px;gap:9px}
+.embed .brand-icon{width:38px;height:38px;border-radius:12px}
+.embed .brand-icon img{width:34px;height:34px}
+.embed .head-name strong{font-size:16px}
+.embed .head-name small{font-size:11px}
+.embed .head-btn{padding:8px}
+.embed .head-btn span{display:none}
+.embed .credit{display:none}
+@media(display-mode:standalone){.install-btn{display:none!important}}

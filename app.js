@@ -21,3 +21,18 @@ $('newChat').addEventListener('click',()=>{[...chat.children].filter(e=>e.classL
 $('form').addEventListener('submit',e=>{e.preventDefault();ask(input.value);});
 for(const [cat,icon] of categories){const b=el('button');b.type='button';b.append(el('span','',icon),document.createTextNode(cat));b.addEventListener('click',()=>openCategory(cat));$('categories').append(b);}
 for(const [id,icon] of [[1,'◈'],[9,'◷'],[13,'⌘'],[20,'▤']]){const r=base.find(x=>x.id===id);const b=el('button');b.type='button';b.textContent=r.title;b.addEventListener('click',()=>ask(r.title));$('suggestions').append(b);}
+
+// Modo widget: quando aberto dentro do botão flutuante (widget.js), exibe o botão de fechar.
+const params=new URLSearchParams(location.search);
+const embedded=params.get('embed')==='1'&&window.parent!==window;
+if(embedded){document.documentElement.classList.add('embed');$('closeWidget').hidden=false;$('closeWidget').addEventListener('click',()=>window.parent.postMessage({type:'cooperadinho:close'},'*'));window.addEventListener('message',e=>{if(e.source===window.parent&&e.data&&e.data.type==='cooperadinho:focus'&&matchMedia('(pointer:fine)').matches)input.focus();});}
+
+// App instalável (PWA): computador (Chrome/Edge) e celular (Android e iPhone).
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;if(!embedded)$('install').hidden=false;});
+window.addEventListener('appinstalled',()=>{$('install').hidden=true;installPrompt=null;});
+if(isIOS&&!standalone&&!embedded)$('install').hidden=false;
+$('install').addEventListener('click',async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice.catch(()=>{});installPrompt=null;$('install').hidden=true;return;}if(isIOS){addBot('Instalar no iPhone','1. Toque no botão Compartilhar do Safari (quadrado com seta para cima).\n2. Escolha "Adicionar à Tela de Início".\n3. Toque em "Adicionar". Pronto: o Cooperadinho aparece como um app!','system');}});
